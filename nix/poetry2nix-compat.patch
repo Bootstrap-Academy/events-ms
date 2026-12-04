@@ -1,4 +1,4 @@
-Compatibility fixes for poetry2nix ce2369d (2025-04-03, last commit before the archive) with current nixpkgs:
+Compatibility fixes for poetry2nix ce2369d (2025-04-03, latest commit; the project is marked unmaintained) with current nixpkgs:
 - default.nix: lib.licenses now also holds operator functions (AND, OR, WITH); skip non-attrsets in the SPDX table.
 - mk-poetry-dep.nix, overrides/default.nix: python package sets no longer have isPy27/isPy2.
 - overrides/default.nix: nixpkgs' build and pyproject-hooks no longer take tomli.

@@ -29,7 +29,7 @@
         inherit system;
         config.allowAliases = false;
       };
-      # poetry2nix is archived; nix/poetry2nix-compat.patch keeps it working with current nixpkgs (see the patch header).
+      # poetry2nix is unmaintained; nix/poetry2nix-compat.patch keeps it working with current nixpkgs (see the patch header).
       poetry2nixSource = pkgs.applyPatches {
         name = "poetry2nix-compat";
         src = poetry2nix;
