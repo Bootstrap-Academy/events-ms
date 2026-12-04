@@ -37,6 +37,7 @@
         projectDir = ./.;
         python = pkgs.python311;
         doCheck = false;
+        preferWheels = true;
         overrides = [
           # Select wheels before the defaults attach source build hooks.
           (self: super: {
