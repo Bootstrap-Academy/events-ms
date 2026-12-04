@@ -3,6 +3,7 @@ Compatibility fixes for poetry2nix ce2369d (2025-04-03, last commit before the a
 - mk-poetry-dep.nix, overrides/default.nix: python package sets no longer have isPy27/isPy2.
 - overrides/default.nix: nixpkgs' build and pyproject-hooks no longer take tomli.
 - vendor/pyproject.nix: newer wheel tags (unknown manylinux arches, ABI tags with underscores) must not stop evaluation.
+- hooks/default.nix: makeSetupHook builds with structured attrs now, where an empty list substitution counts as unset; pass pythonPath as a string.
 
 --- a/default.nix
 +++ b/default.nix
@@ -15,6 +16,18 @@ Compatibility fixes for poetry2nix ce2369d (2025-04-03, last commit before the a
    # Get license by id falling back to input string
    getLicenseBySpdxId = spdxId: spdxLicenses.${spdxId} or spdxId;
  
+--- a/hooks/default.nix
++++ b/hooks/default.nix
+@@ -117,7 +117,8 @@
+             '';
+           };
+ 
+-          pythonPath = lib.optional (lib.versionOlder python.version "3.9") unparser;
++          # A string: makeSetupHook uses structured attrs now, and an empty list would arrive as an unset variable.
++          pythonPath = lib.concatMapStringsSep ":" toString (lib.optional (lib.versionOlder python.version "3.9") unparser);
+         in
+         makeSetupHook
+           {
 --- a/mk-poetry-dep.nix
 +++ b/mk-poetry-dep.nix
 @@ -127,7 +127,7 @@
