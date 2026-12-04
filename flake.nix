@@ -24,12 +24,16 @@
         defaultSystems);
   in {
     packages = eachDefaultSystem (system: let
-      pkgs = import nixpkgs {inherit system;};
-      # Match Skills: newer wheel tags must not prevent evaluation.
+      # poetry2nix maps over the whole python package set; aliases of removed packages would throw there.
+      pkgs = import nixpkgs {
+        inherit system;
+        config.allowAliases = false;
+      };
+      # poetry2nix is archived; nix/poetry2nix-compat.patch keeps it working with current nixpkgs (see the patch header).
       poetry2nixSource = pkgs.applyPatches {
-        name = "poetry2nix-wheel-compat";
+        name = "poetry2nix-compat";
         src = poetry2nix;
-        patches = [./nix/poetry2nix-wheel-arches.patch];
+        patches = [./nix/poetry2nix-compat.patch];
       };
       inherit (import poetry2nixSource {inherit pkgs;}) mkPoetryApplication defaultPoetryOverrides;
     in {
