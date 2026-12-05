@@ -4,7 +4,6 @@ from alembic import op
 
 import sqlalchemy as sa
 
-
 revision = "l1events002"
 down_revision = "l1events001"
 branch_labels = None
@@ -20,35 +19,23 @@ def upgrade() -> None:
     )
     dialect = op.get_bind().dialect.name
     if dialect == "postgresql":
-        op.execute(
-            """CREATE FUNCTION events_immutable_availability() RETURNS trigger LANGUAGE plpgsql AS $$
-        BEGIN RAISE EXCEPTION 'Availability evidence is immutable; retention requires reviewed archival'; END $$"""
-        )
-        op.execute(
-            """CREATE TRIGGER immutable_availability BEFORE UPDATE OR DELETE ON events_booking_availability
-        FOR EACH ROW EXECUTE FUNCTION events_immutable_availability()"""
-        )
-        op.execute(
-            """CREATE FUNCTION events_immutable_candidate() RETURNS trigger LANGUAGE plpgsql AS $$
+        op.execute("""CREATE FUNCTION events_immutable_availability() RETURNS trigger LANGUAGE plpgsql AS $$
+        BEGIN RAISE EXCEPTION 'Availability evidence is immutable; retention requires reviewed archival'; END $$""")
+        op.execute("""CREATE TRIGGER immutable_availability BEFORE UPDATE OR DELETE ON events_booking_availability
+        FOR EACH ROW EXECUTE FUNCTION events_immutable_availability()""")
+        op.execute("""CREATE FUNCTION events_immutable_candidate() RETURNS trigger LANGUAGE plpgsql AS $$
         BEGIN IF OLD.candidate IS NOT NULL AND OLD.candidate::jsonb IS DISTINCT FROM NEW.candidate::jsonb THEN
-        RAISE EXCEPTION 'Availability candidate is immutable'; END IF; RETURN NEW; END $$"""
-        )
-        op.execute(
-            """CREATE TRIGGER immutable_candidate BEFORE UPDATE ON events_booking_contracts
-        FOR EACH ROW EXECUTE FUNCTION events_immutable_candidate()"""
-        )
+        RAISE EXCEPTION 'Availability candidate is immutable'; END IF; RETURN NEW; END $$""")
+        op.execute("""CREATE TRIGGER immutable_candidate BEFORE UPDATE ON events_booking_contracts
+        FOR EACH ROW EXECUTE FUNCTION events_immutable_candidate()""")
     elif dialect == "mysql":
         for event in ("UPDATE", "DELETE"):
-            op.execute(
-                f"""CREATE TRIGGER immutable_availability_{event.lower()} BEFORE {event}
+            op.execute(f"""CREATE TRIGGER immutable_availability_{event.lower()} BEFORE {event}
             ON events_booking_availability FOR EACH ROW SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT='Availability evidence is immutable'"""
-            )
-        op.execute(
-            """CREATE TRIGGER immutable_candidate BEFORE UPDATE ON events_booking_contracts
+            SET MESSAGE_TEXT='Availability evidence is immutable'""")
+        op.execute("""CREATE TRIGGER immutable_candidate BEFORE UPDATE ON events_booking_contracts
         FOR EACH ROW BEGIN IF OLD.candidate IS NOT NULL AND NOT (OLD.candidate <=> NEW.candidate) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Availability candidate is immutable'; END IF; END"""
-        )
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Availability candidate is immutable'; END IF; END""")
 
 
 def downgrade() -> None:

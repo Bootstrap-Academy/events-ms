@@ -28,7 +28,6 @@ from tests.payment_fixtures import paid_participant, paid_slot
 from tests.required import required
 from tests.services.test_user_deletion import CommercialResponses, canonical_erasure
 
-
 EXISTING = "11111111-1111-1111-1111-111111111111"
 DELETED = "22222222-2222-2222-2222-222222222222"
 UNKNOWN = "33333333-3333-3333-3333-333333333333"

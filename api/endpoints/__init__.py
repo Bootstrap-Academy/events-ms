@@ -6,7 +6,6 @@ from . import calendar, coachings, learning, ratings, slots, webinars
 from .internal import INTERNAL_ROUTERS
 from ..auth import internal_auth
 
-
 ROUTER = APIRouter()
 TAGS: list[dict[str, Any]] = []
 

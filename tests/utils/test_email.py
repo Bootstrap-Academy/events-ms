@@ -12,7 +12,6 @@ from api.utils.email import (
     env,
 )
 
-
 MESSAGES = [
     COMMERCIAL_CANCELLATION,
     BOOKED_WEBINAR,

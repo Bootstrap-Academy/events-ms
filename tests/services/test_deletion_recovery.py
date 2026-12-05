@@ -14,7 +14,6 @@ from api.services.user_deletion import delete_user_data
 from api.sweep import sweep_deleted_users
 from tests.services.test_settlements import BAR, FOO, HOST, seed
 
-
 pytest_plugins = ["tests.services.test_settlements"]
 
 

@@ -26,7 +26,6 @@ from api.utils.cache import clear_cache
 from api.utils.email import COMMERCIAL_CANCELLATION
 from api.utils.utc import utcnow
 
-
 ORIGIN = "ordinary_authenticated"
 logger = get_logger(__name__)
 

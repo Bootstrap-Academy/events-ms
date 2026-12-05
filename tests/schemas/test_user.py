@@ -3,7 +3,6 @@ from typing import Any
 from api.schemas.ratings import Unrated
 from api.schemas.user import UserInfo
 
-
 AUTH_SERVICE_RESPONSE: dict[str, Any] = {
     "id": "user42",
     "name": "nickname",

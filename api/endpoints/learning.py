@@ -17,7 +17,6 @@ from api.services import booking_contracts, retained_events
 from api.services.internal import InternalService
 from api.utils.utc import utcnow
 
-
 router = APIRouter(prefix="/learning")
 learning_key = APIKeyHeader(name="x-learning-key", auto_error=False, scheme_name="RetainedLearning")
 

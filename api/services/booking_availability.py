@@ -20,7 +20,6 @@ from api.database import db
 from api.models.booking_contract import BookingAvailability, BookingContract
 from api.models.booking_payment import BookingPayment
 
-
 PROTOCOL = "committed_candidate_v1"
 
 

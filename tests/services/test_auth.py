@@ -7,7 +7,6 @@ from pytest_mock import MockerFixture
 from api.schemas.user import UserDetails, UserInfo
 from api.services import auth
 
-
 AUTH_SERVICE_RESPONSE = {
     "id": "user42",
     "name": "nickname",

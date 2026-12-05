@@ -10,7 +10,6 @@ import sqlalchemy as sa
 
 from api import models
 
-
 # revision identifiers, used by Alembic.
 revision = "5066fdf92e3c"
 down_revision = "ca2b851d688e"

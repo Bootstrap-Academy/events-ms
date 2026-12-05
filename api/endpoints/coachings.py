@@ -23,7 +23,6 @@ from api.settings import settings
 from api.utils.cache import clear_cache
 from api.utils.utc import utcnow
 
-
 router = APIRouter()
 
 

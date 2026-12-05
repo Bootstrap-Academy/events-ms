@@ -42,7 +42,6 @@ from tests.services.test_event_succession import authorize, preserved
 from tests.services.test_retained_events import booking, canonical
 from tests.services.test_user_deletion import OTHER, THIRD, USER
 
-
 remote = test_retained_events.remote
 
 

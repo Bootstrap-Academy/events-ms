@@ -24,7 +24,6 @@ from .settings import settings
 from .utils.debug import check_responses
 from .utils.docs import add_endpoint_links_to_openapi_docs
 
-
 T = TypeVar("T")
 
 logger = get_logger(__name__)

@@ -26,7 +26,6 @@ from api.services.internal import InternalServiceError
 from api.services.user_deletion import delete_user_data
 from api.settings import settings
 
-
 logger = get_logger(__name__)
 
 # every column which contains the id of a user

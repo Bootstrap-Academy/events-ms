@@ -16,7 +16,6 @@ from api.services.auth import get_email, get_userdetails, get_userinfo
 from api.settings import settings
 from api.utils.email import send_email
 
-
 router = APIRouter()
 
 

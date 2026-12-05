@@ -31,7 +31,6 @@ from api.services.user_deletion import USER_CACHE_PREFIXES, delete_user_data
 from api.utils.utc import utcnow
 from tests.payment_fixtures import paid_participant, paid_slot
 
-
 USER = "40ab0e5c-b7ee-4a25-9d10-1eaf3c62d2bd"
 OTHER = "9f4e2d17-9e2b-4b02-8c0f-3a8c07c5f4f0"
 THIRD = "c1d2eb59-8b1a-4a2f-9c37-1b8e5d7f60a3"

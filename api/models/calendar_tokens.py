@@ -8,7 +8,6 @@ from ..database.database import UTCDateTime
 from ..utils.utc import utcnow
 from api.database import Base, db
 
-
 # number of random bytes a calendar token is made of
 TOKEN_BYTES = 32
 

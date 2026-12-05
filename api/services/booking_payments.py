@@ -17,7 +17,6 @@ from api.models.booking_payment import BookingPayment
 from api.services import shop
 from api.settings import settings
 
-
 logger = get_logger(__name__)
 
 

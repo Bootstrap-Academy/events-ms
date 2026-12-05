@@ -18,7 +18,6 @@ from api.services.user_export import export_user_data
 from api.utils.utc import utcnow
 from tests.required import required, unwrapped
 
-
 USER = "40ab0e5c-b7ee-4a25-9d10-1eaf3c62d2bd"
 EVENT = "9f4e2d17-9e2b-4b02-8c0f-3a8c07c5f4f0"
 

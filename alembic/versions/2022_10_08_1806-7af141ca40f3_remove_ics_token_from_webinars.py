@@ -8,7 +8,6 @@ from alembic import op
 
 import sqlalchemy as sa
 
-
 # revision identifiers, used by Alembic.
 revision = "7af141ca40f3"
 down_revision = "9d224bae5ed1"

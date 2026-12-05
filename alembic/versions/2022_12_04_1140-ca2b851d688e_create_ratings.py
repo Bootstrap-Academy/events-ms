@@ -10,7 +10,6 @@ import sqlalchemy as sa
 
 from api.database.database import UTCDateTime
 
-
 # revision identifiers, used by Alembic.
 revision = "ca2b851d688e"
 down_revision = "88370de0c785"

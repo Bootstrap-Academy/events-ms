@@ -40,7 +40,6 @@ from api.utils.utc import utcnow
 from tests.services.test_settlements import BAR as HOST
 from tests.services.test_settlements import FOO
 
-
 pytest_plugins = ["tests.services.test_settlements"]
 
 

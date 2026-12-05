@@ -18,7 +18,6 @@ from api.services import booking_contracts, commercial, payment_claims, retained
 from api.utils.cache import clear_cache
 from api.utils.utc import utcnow
 
-
 logger = get_logger(__name__)
 
 # prefixes of cached values which are keyed on a user id

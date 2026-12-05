@@ -12,7 +12,6 @@ from .webinar_participants import WebinarParticipant
 from .webinars import Webinar
 from .weekly_slots import WeeklySlot
 
-
 __all__ = [
     "EventBenefit",
     "EventBenefitObservation",

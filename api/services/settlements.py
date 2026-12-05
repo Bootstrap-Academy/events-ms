@@ -13,7 +13,6 @@ from api.services import commercial, payment_claims, shop
 from api.utils import email
 from api.utils.utc import utcnow
 
-
 logger = get_logger(__name__)
 
 

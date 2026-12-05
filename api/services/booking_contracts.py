@@ -17,7 +17,6 @@ from api.services.auth import get_userdetails
 from api.services.internal import InternalService
 from api.utils.utc import utcnow
 
-
 logger = get_logger(__name__)
 
 

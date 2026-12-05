@@ -11,7 +11,6 @@ from api.models import Coaching
 from api.utils.jwt import encode_jwt
 from tests.services.test_user_deletion import CommercialResponses, canonical_erasure
 
-
 USER = "40ab0e5c-b7ee-4a25-9d10-1eaf3c62d2bd"
 
 
