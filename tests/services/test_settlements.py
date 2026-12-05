@@ -31,7 +31,6 @@ from api.utils.jwt import encode_jwt
 from api.utils.utc import utcnow
 from tests.payment_fixtures import paid_participant
 
-
 FOO = "a8d95e0f-71ae-4c49-995e-695b7c93848c"
 BAR = "94d0e3ca-bf16-486b-a172-b87f4bcbd039"
 HOST = "11111111-1111-4111-8111-111111111111"
@@ -196,8 +195,7 @@ async def test_shop_conflict_concurrency_and_commit_failure(ledger: Any) -> None
     operation = str(uuid4())
     args = (operation, FOO, 17, "Synthetic T6 immutable request", False)
     # The deferred trigger fails precisely at COMMIT, after balance+ledger writes.
-    await ledger.execute(
-        f"""
+    await ledger.execute(f"""
         CREATE FUNCTION t6_reject_commit() RETURNS trigger LANGUAGE plpgsql AS $$
         BEGIN
             IF NEW.id = '{operation}'::uuid THEN RAISE EXCEPTION 'synthetic commit failure'; END IF;
@@ -205,8 +203,7 @@ async def test_shop_conflict_concurrency_and_commit_failure(ledger: Any) -> None
         END $$;
         CREATE CONSTRAINT TRIGGER t6_reject_commit AFTER INSERT ON internal_coin_operations
         DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION t6_reject_commit();
-    """
-    )
+    """)
     try:
         assert await shop.apply_coin_operation(*args) is False
         assert await ledger.fetchval("SELECT count(*) FROM internal_coin_operations WHERE id=$1", UUID(operation)) == 0

@@ -13,7 +13,6 @@ from api.schemas.slots import CreateSlot, CreateWeeklySlot, Slot, WeeklySlot
 from api.utils.cache import clear_cache
 from api.utils.utc import utcfromtimestamp, utcnow
 
-
 router = APIRouter()
 
 

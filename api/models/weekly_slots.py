@@ -11,7 +11,6 @@ from ..database.database import UTCDateTime
 from ..utils.utc import utcnow
 from api.database import Base, db
 
-
 if TYPE_CHECKING:
     from . import Slot
 

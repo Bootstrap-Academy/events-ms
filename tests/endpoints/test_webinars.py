@@ -18,7 +18,6 @@ from api.services import booking_availability, booking_contracts
 from api.services.internal import InternalService
 from api.utils.utc import utcnow
 
-
 LECTURER = "9f4e2d17-9e2b-4b02-8c0f-3a8c07c5f4f0"
 STUDENT = "c1d2eb59-8b1a-4a2f-9c37-1b8e5d7f60a3"
 

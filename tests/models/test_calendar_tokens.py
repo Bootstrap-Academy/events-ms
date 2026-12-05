@@ -3,7 +3,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from api.database import db, select
 from api.models import CalendarToken
 
-
 USER = "40ab0e5c-b7ee-4a25-9d10-1eaf3c62d2bd"
 OTHER = "9f4e2d17-9e2b-4b02-8c0f-3a8c07c5f4f0"
 

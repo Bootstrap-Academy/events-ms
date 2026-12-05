@@ -18,7 +18,6 @@ from api.database import Base, db, db_wrapper, select
 from api.models.booking_contract import BookingContract
 from api.models.booking_payment import BookingPayment
 
-
 if TYPE_CHECKING:
     from .webinar_participants import WebinarParticipant
 

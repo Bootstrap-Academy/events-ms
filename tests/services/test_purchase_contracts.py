@@ -23,7 +23,6 @@ from api.services.internal import InternalService
 from api.utils.jwt import encode_jwt
 from api.utils.utc import utcnow
 
-
 FOO = "a8d95e0f-71ae-4c49-995e-695b7c93848c"
 HOST = "94d0e3ca-bf16-486b-a172-b87f4bcbd039"
 

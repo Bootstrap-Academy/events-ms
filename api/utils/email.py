@@ -17,7 +17,6 @@ from ..logger import get_logger
 from ..services.auth import get_email
 from ..settings import settings
 
-
 logger = get_logger(__name__)
 
 

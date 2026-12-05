@@ -19,7 +19,6 @@ from api.utils.utc import utcnow
 from tests.payment_fixtures import paid_participant
 from tests.services.test_user_deletion import CommercialResponses
 
-
 LECTURER = "9f4e2d17-9e2b-4b02-8c0f-3a8c07c5f4f0"
 STUDENT = "c1d2eb59-8b1a-4a2f-9c37-1b8e5d7f60a3"
 OTHER = "b5a6b0c2-0f39-4a3c-9a3a-2d8d3d9d4a11"

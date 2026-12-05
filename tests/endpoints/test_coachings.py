@@ -12,7 +12,6 @@ from api.schemas.coachings import UpdateCoaching
 from api.schemas.user import User
 from api.settings import settings
 
-
 USER = "40ab0e5c-b7ee-4a25-9d10-1eaf3c62d2bd"
 SKILL = "test"
 

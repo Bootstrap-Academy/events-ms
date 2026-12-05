@@ -3,7 +3,6 @@
 from inspect import unwrap
 from typing import Awaitable, Callable, TypeVar, cast
 
-
 T = TypeVar("T")
 
 

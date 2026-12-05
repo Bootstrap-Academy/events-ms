@@ -2,7 +2,6 @@
 
 from typing import Any
 
-
 _EVENT_FIELDS = ("event_id", "timestamp", "platform", "level", "logger", "release", "environment", "sdk")
 _FRAME_FIELDS = ("filename", "abs_path", "module", "function", "lineno", "colno", "in_app")
 

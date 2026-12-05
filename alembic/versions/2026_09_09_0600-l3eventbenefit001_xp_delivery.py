@@ -4,7 +4,6 @@ from alembic import op
 
 import sqlalchemy as sa
 
-
 revision = "l3eventbenefit001"
 down_revision = "l3eventgrants001"
 branch_labels = None
