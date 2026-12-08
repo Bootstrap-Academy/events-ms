@@ -1,9 +1,8 @@
 from datetime import time
-from typing import Any
 
 from pydantic import Field
 
-from api.schemas import BaseModel, Timestamp
+from api.schemas import BaseModel, JsonObject, Timestamp
 
 
 class Webinar(BaseModel):
@@ -101,16 +100,16 @@ class SettlementClaim(BaseModel):
     coins: int | None = None
     resolved_at: Timestamp | None = None
     entitlement: str = "legacy_review"
-    basis: dict[str, Any] = Field(default_factory=dict)
+    basis: JsonObject = Field(default_factory=dict)
 
-    cancellation_evidence: list[dict[str, Any]] = Field(default_factory=list)
+    cancellation_evidence: list[JsonObject] = Field(default_factory=list)
 
 
 class UserDataExport(BaseModel):
-    ordinary_event_cancellations: dict[str, Any] = Field(default_factory=lambda: {"targets": [], "declarations": []})
-    event_cancellations: list[dict[str, Any]] = Field(default_factory=list)
-    event_benefits: dict[str, Any] = Field(default_factory=lambda: {"earnings": [], "observations": []})
-    retained_event_rights: dict[str, Any] = Field(
+    ordinary_event_cancellations: JsonObject = Field(default_factory=lambda: {"targets": [], "declarations": []})
+    event_cancellations: list[JsonObject] = Field(default_factory=list)
+    event_benefits: JsonObject = Field(default_factory=lambda: {"earnings": [], "observations": []})
+    retained_event_rights: JsonObject = Field(
         default_factory=lambda: {
             "rights": [],
             "erasures": [],
@@ -119,9 +118,9 @@ class UserDataExport(BaseModel):
             "subject_guard": None,
         }
     )
-    commercial_handoffs: list[dict[str, Any]] = Field(default_factory=list)
-    commercial_erasure_receipt: dict[str, Any] | None = None
-    purchase_contracts: list[dict[str, Any]] = Field(default_factory=list)
+    commercial_handoffs: list[JsonObject] = Field(default_factory=list)
+    commercial_erasure_receipt: JsonObject | None = None
+    purchase_contracts: list[JsonObject] = Field(default_factory=list)
     """Everything this service stores about a single user.
 
     User ids of other people (participants of a webinar, the instructor of a booked slot, the participant a rating

@@ -1,8 +1,9 @@
 """Shared validation defaults for the service's wire contracts."""
 
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Any
 
+from fastapi.encoders import jsonable_encoder
 from pydantic import BaseModel as PydanticBaseModel
 from pydantic import ConfigDict, PlainSerializer, WithJsonSchema
 
@@ -19,3 +20,6 @@ Timestamp = Annotated[
     PlainSerializer(datetime.isoformat, return_type=str, when_used="json"),
     WithJsonSchema({"type": "string", "format": "date-time"}, mode="serialization"),
 ]
+
+# Free-form export payloads can carry raw datetime values from database columns; encode them with isoformat().
+JsonObject = Annotated[dict[str, Any], PlainSerializer(jsonable_encoder, return_type=dict[str, Any], when_used="json")]
