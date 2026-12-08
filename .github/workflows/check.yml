@@ -20,7 +20,7 @@ jobs:
         with:
           submodules: true
       - name: Set up uv and Python ${{ env.PYTHON_VERSION }}
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@v10.4.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           enable-cache: true
@@ -36,7 +36,7 @@ jobs:
         with:
           submodules: true
       - name: Set up uv and Python ${{ env.PYTHON_VERSION }}
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@v10.4.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           enable-cache: true
@@ -52,7 +52,7 @@ jobs:
         with:
           submodules: true
       - name: Set up uv and Python ${{ env.PYTHON_VERSION }}
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@v10.4.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           enable-cache: true
