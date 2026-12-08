@@ -1,13 +1,29 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    poetry2nix.url = "github:nix-community/poetry2nix";
+    pyproject-nix = {
+      url = "github:pyproject-nix/pyproject.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    uv2nix = {
+      url = "github:pyproject-nix/uv2nix";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    pyproject-build-systems = {
+      url = "github:pyproject-nix/build-system-pkgs";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+      inputs.uv2nix.follows = "uv2nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
     self,
     nixpkgs,
-    poetry2nix,
+    pyproject-nix,
+    uv2nix,
+    pyproject-build-systems,
     ...
   }: let
     defaultSystems = [
@@ -24,31 +40,29 @@
         defaultSystems);
   in {
     packages = eachDefaultSystem (system: let
-      # poetry2nix maps over the whole python package set; aliases of removed packages would throw there.
-      pkgs = import nixpkgs {
-        inherit system;
-        config.allowAliases = false;
-      };
-      # poetry2nix is unmaintained; nix/poetry2nix-compat.patch keeps it working with current nixpkgs (see the patch header).
-      poetry2nixSource = pkgs.applyPatches {
-        name = "poetry2nix-compat";
-        src = poetry2nix;
-        patches = [./nix/poetry2nix-compat.patch];
-      };
-      inherit (import poetry2nixSource {inherit pkgs;}) mkPoetryApplication defaultPoetryOverrides;
-    in {
-      default = mkPoetryApplication {
-        projectDir = ./.;
-        python = pkgs.python311;
-        doCheck = false;
-        preferWheels = true;
-        overrides = [
-          (defaultPoetryOverrides.extend (self: super: {
-            frozenlist = super.frozenlist.overridePythonAttrs (old: {
-              buildInputs = (old.buildInputs or []) ++ [super.expandvars];
+      pkgs = nixpkgs.legacyPackages.${system};
+      inherit (pkgs) lib;
+
+      workspace = uv2nix.lib.workspace.loadWorkspace {workspaceRoot = ./.;};
+      pythonSet =
+        (pkgs.callPackage pyproject-nix.build.packages {python = pkgs.python313;}).overrideScope
+        (lib.composeManyExtensions [
+          pyproject-build-systems.overlays.wheel
+          (workspace.mkPyprojectOverlay {sourcePreference = "wheel";})
+          (final: prev: {
+            # SQLAlchemy 1.4 has no wheels for Python 3.13 and builds from its sdist.
+            sqlalchemy = prev.sqlalchemy.overrideAttrs (old: {
+              nativeBuildInputs = (old.nativeBuildInputs or []) ++ final.resolveBuildSystem {setuptools = [];};
             });
-          }))
-        ];
+          })
+        ]);
+      venv = pythonSet.mkVirtualEnv "events-ms-env" workspace.deps.default;
+      inherit (pkgs.callPackages pyproject-nix.build.util {}) mkApplication;
+    in {
+      # Only the entry points of the service (api, alembic, sweep-deleted-users).
+      default = mkApplication {
+        inherit venv;
+        package = pythonSet.events-ms;
       };
     });
 
@@ -138,12 +152,13 @@
     in {
       default = pkgs.mkShell {
         packages = with pkgs; [
-          python311
-          poetry
+          python313
+          uv
           poethepoet
           pyright
-          python311.pkgs.greenlet
         ];
+        # Use the Python of this shell instead of a downloaded one.
+        env.UV_PYTHON_DOWNLOADS = "never";
         shellHook = ''
           poe setup
           source .venv/bin/activate

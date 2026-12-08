@@ -314,9 +314,11 @@ def start_worker(state: SimpleNamespace, monkeypatch: MonkeyPatch) -> list[async
     state.worker = asyncio.create_task(app.confirmation_loop())
     companions = [asyncio.create_task(asyncio.Event().wait()) for _ in range(2)]
     state.tasks.extend([state.worker, *companions])
-    monkeypatch.setattr(app.app.state, "confirmation_task", state.worker, raising=False)
-    monkeypatch.setattr(app.app.state, "cleanup_task", companions[0], raising=False)
-    monkeypatch.setattr(app.app.state, "benefit_task", companions[1], raising=False)
+    # State keeps its attributes in `_state`; since pytest 9.2, `monkeypatch.setattr` on such an object records every
+    # patch as new, so a second start would delete the attributes twice on undo.
+    monkeypatch.setitem(app.app.state._state, "confirmation_task", state.worker)
+    monkeypatch.setitem(app.app.state._state, "cleanup_task", companions[0])
+    monkeypatch.setitem(app.app.state._state, "benefit_task", companions[1])
     return [state.worker, *companions]
 
 

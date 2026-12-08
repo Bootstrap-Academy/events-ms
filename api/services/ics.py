@@ -24,7 +24,7 @@ async def create_ics(events: list[Webinar | Coaching]) -> bytes:
             if not e.booked:
                 summary = f"Empty Slot ({summary})"
             else:
-                description += f"\nStudent: {cast(Coaching, e).student}"
+                description += f"\nStudent: {e.student}"
         else:
             continue
         event.add("summary", summary)

@@ -1,6 +1,7 @@
-from pydantic import BaseModel, Extra, Field
+from pydantic import ConfigDict, Field
 
 from api.redis import auth_redis
+from api.schemas import BaseModel
 
 
 class User(BaseModel):
@@ -13,8 +14,7 @@ class UserAccessTokenData(BaseModel):
     email_verified: bool
     admin: bool
 
-    class Config:
-        extra = Extra.ignore
+    model_config = ConfigDict(extra="ignore")
 
 
 class UserAccessToken(BaseModel):
@@ -22,11 +22,10 @@ class UserAccessToken(BaseModel):
     rt: str
     data: UserAccessTokenData
 
-    class Config:
-        extra = Extra.ignore
+    model_config = ConfigDict(extra="ignore")
 
     def to_user(self) -> User:
-        return User(id=self.uid, **self.data.dict())
+        return User(id=self.uid, **self.data.model_dump())
 
     async def is_revoked(self) -> bool:
         return bool(await auth_redis.exists(f"access_token_invalidated:{self.rt}"))
@@ -36,10 +35,9 @@ class UserInfo(BaseModel):
     """Event response identity; events do not publish account names."""
 
     id: str = Field(description="Unique identifier for the user")
-    avatar_url: str | None = Field(description="URL of the user's avatar")
+    avatar_url: str | None = Field(default=None, description="URL of the user's avatar")
 
-    class Config:
-        extra = Extra.ignore
+    model_config = ConfigDict(extra="ignore")
 
     def __str__(self) -> str:
         return "User"
@@ -50,10 +48,9 @@ class UserDetails(BaseModel):
 
     id: str
     display_name: str
-    avatar_url: str | None
+    avatar_url: str | None = None
 
-    class Config:
-        extra = Extra.ignore
+    model_config = ConfigDict(extra="ignore")
 
     def __str__(self) -> str:
         return self.display_name

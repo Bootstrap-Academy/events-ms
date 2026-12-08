@@ -1,4 +1,6 @@
-from pydantic import BaseModel, Field
+from pydantic import Field
+
+from api.schemas import BaseModel
 
 
 class CreateWebinar(BaseModel):
@@ -14,11 +16,11 @@ class CreateWebinar(BaseModel):
 
 
 class UpdateWebinar(BaseModel):
-    name: str | None = Field(description="Name of the webinar")
-    description: str | None = Field(description="Description of the webinar")
-    admin_link: str | None = Field(description="Meeting link for the instructor")
-    link: str | None = Field(description="Link to the webinar")
-    start: int | None = Field(description="Start date")
-    duration: int | None = Field(gt=0, description="Duration of the webinar in minutes")
-    max_participants: int | None = Field(gt=0, description="Maximum number of participants")
-    price: int | None = Field(ge=0, description="Price of the webinar")
+    name: str | None = Field(default=None, description="Name of the webinar")
+    description: str | None = Field(default=None, description="Description of the webinar")
+    admin_link: str | None = Field(default=None, description="Meeting link for the instructor")
+    link: str | None = Field(default=None, description="Link to the webinar")
+    start: int | None = Field(default=None, description="Start date")
+    duration: int | None = Field(default=None, gt=0, description="Duration of the webinar in minutes")
+    max_participants: int | None = Field(default=None, gt=0, description="Maximum number of participants")
+    price: int | None = Field(default=None, ge=0, description="Price of the webinar")

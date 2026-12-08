@@ -17,14 +17,14 @@ AUTH_SERVICE_RESPONSE: dict[str, Any] = {
 
 def test__user_info__does_not_declare_private_identity_fields() -> None:
     for field in ("email", "name", "display_name"):
-        assert field not in UserInfo.__fields__
-        assert field not in UserInfo.schema()["properties"]
+        assert field not in UserInfo.model_fields
+        assert field not in UserInfo.model_json_schema()["properties"]
 
 
 def test__user_info__drops_the_email_address_of_the_auth_service() -> None:
     user_info = UserInfo(**AUTH_SERVICE_RESPONSE)
 
-    assert user_info.dict() == {"id": "user42", "avatar_url": None}
+    assert user_info.model_dump() == {"id": "user42", "avatar_url": None}
     assert not hasattr(user_info, "email")
     assert not hasattr(user_info, "name")
     assert not hasattr(user_info, "display_name")
@@ -40,6 +40,6 @@ def test__user_info__is_not_serialized_with_an_email_address() -> None:
         webinar_name="Webinar",
     )
 
-    assert "email" not in unrated.dict()["instructor"]
-    assert "name" not in unrated.dict()["instructor"]
-    assert "display_name" not in unrated.dict()["instructor"]
+    assert "email" not in unrated.model_dump()["instructor"]
+    assert "name" not in unrated.model_dump()["instructor"]
+    assert "display_name" not in unrated.model_dump()["instructor"]

@@ -1,5 +1,6 @@
-from pydantic import BaseModel, Field
+from pydantic import Field
 
+from api.schemas import BaseModel
 from api.schemas.user import UserInfo
 
 

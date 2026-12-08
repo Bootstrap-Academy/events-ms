@@ -1,10 +1,13 @@
 import secrets
 from typing import Literal
 
-from pydantic import BaseSettings, Field
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    model_config = SettingsConfigDict(case_sensitive=False, extra="forbid", coerce_numbers_to_str=True)
+
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
 
     host: str = "0.0.0.0"  # noqa: S104
@@ -67,16 +70,16 @@ class Settings(BaseSettings):
     contact_email: str | None = None
 
     database_url: str = Field(
-        "mysql+aiomysql://fastapi:fastapi@mariadb:3306/fastapi",
-        regex=r"^(mysql\+aiomysql|postgresql\+asyncpg|sqlite\+aiosqlite)://.*$",
+        default="mysql+aiomysql://fastapi:fastapi@mariadb:3306/fastapi",
+        pattern=r"^(mysql\+aiomysql|postgresql\+asyncpg|sqlite\+aiosqlite)://.*$",
     )
     pool_recycle: int = 300
     pool_size: int = 20
     max_overflow: int = 20
     sql_show_statements: bool = False
 
-    redis_url: str = Field("redis://redis:6379/4", regex=r"^redis://.*$")
-    auth_redis_url: str = Field("redis://redis:6379/0", regex=r"^redis://.*$")
+    redis_url: str = Field(default="redis://redis:6379/4", pattern=r"^redis://.*$")
+    auth_redis_url: str = Field(default="redis://redis:6379/0", pattern=r"^redis://.*$")
 
     sentry_dsn: str | None = None
     sentry_environment: str = "test"
@@ -93,4 +96,4 @@ class Settings(BaseSettings):
         return secrets_by_audience.get(audience, "") or self.jwt_secret
 
 
-settings = Settings()  # type: ignore
+settings = Settings()

@@ -308,7 +308,7 @@ async def test_receipt_owner_declaration_and_current_admin_are_not_replaceable(s
     with pytest.raises(HTTPException) as other:
         await ordinary.status(actor(THIRD, admin=True), command)
     assert other.value.status_code == 404
-    changed = body.copy(update={"original_text": "Different declaration"})
+    changed = body.model_copy(update={"original_text": "Different declaration"})
     with pytest.raises(HTTPException) as conflicting:
         await ordinary.receive(actor(), command, changed)
     assert conflicting.value.status_code == 409

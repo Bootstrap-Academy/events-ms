@@ -1,4 +1,6 @@
-from pydantic import BaseModel, Field
+from pydantic import Field
+
+from api.schemas import BaseModel
 
 
 class Slot(BaseModel):

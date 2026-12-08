@@ -4,7 +4,8 @@ See [Auth Microservice](/auth/docs).
 """
 
 import asyncio
-from typing import Awaitable, Callable, TypeVar
+from contextlib import asynccontextmanager
+from typing import AsyncIterator, Awaitable, Callable, TypeVar
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exception_handlers import http_exception_handler
@@ -28,6 +29,16 @@ T = TypeVar("T")
 
 logger = get_logger(__name__)
 
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    await on_startup()
+    try:
+        yield
+    finally:
+        await on_shutdown()
+
+
 app = FastAPI(
     title="Bootstrap Academy Backend: Events Microservice",
     description=__doc__,
@@ -36,6 +47,7 @@ app = FastAPI(
     root_path_in_servers=False,
     servers=[{"url": settings.root_path}] if settings.root_path else None,
     openapi_tags=TAGS,
+    lifespan=lifespan,
 )
 app.include_router(ROUTER)
 
@@ -113,14 +125,12 @@ async def benefit_loop() -> None:
         await asyncio.sleep(5)
 
 
-@app.on_event("startup")
 async def on_startup() -> None:
     app.state.cleanup_task = asyncio.create_task(cleanup_loop())
     app.state.confirmation_task = asyncio.create_task(confirmation_loop())
     app.state.benefit_task = asyncio.create_task(benefit_loop())
 
 
-@app.on_event("shutdown")
 async def on_shutdown() -> None:
     app.state.cleanup_task.cancel()
     app.state.confirmation_task.cancel()

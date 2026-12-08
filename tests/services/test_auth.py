@@ -52,8 +52,8 @@ async def test__get_userinfo(mocker: MockerFixture, data: dict[str, str] | None)
     assert result == (UserInfo(**data) if data else None)
     if result is not None:
         # Warm caches from older versions must not leak either account name.
-        assert "name" not in result.dict()
-        assert "display_name" not in result.dict()
+        assert "name" not in result.model_dump()
+        assert "display_name" not in result.model_dump()
 
 
 async def test_internal_contract_details_keep_the_display_name(mocker: MockerFixture) -> None:
@@ -63,5 +63,5 @@ async def test_internal_contract_details_keep_the_display_name(mocker: MockerFix
 
     assert result == UserDetails(id="user42", display_name="Display Name", avatar_url=None)
     assert str(result) == "Display Name"
-    assert "name" not in result.dict()
-    assert "email" not in result.dict()
+    assert "name" not in result.model_dump()
+    assert "email" not in result.model_dump()
