@@ -70,7 +70,7 @@ async def test_cleanup_and_exact_configured_earnings_commit_together(
     assert len([r for r in rows if r.role == "instructor"]) == 1
     for row in rows:
         assert row.request["xp"] == getattr(
-            settings, f'{kind}_{"lecturer" if row.role=="instructor" else "participant"}_xp'
+            settings, f'{kind}_{"lecturer" if row.role == "instructor" else "participant"}_xp'
         )
         assert row.request["user_id"] == row.user_id and row.state == "pending" and row.attempts == 0
         assert row.original["attendance_or_payment_proof_inferred"] is False

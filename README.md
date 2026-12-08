@@ -11,7 +11,7 @@ The official events microservice of [Bootstrap Academy](https://bootstrap.academ
 If you would like to submit a bug report or feature request, or are looking for general information about the project or the publicly available instances, please refer to the [Bootstrap-Academy repository](https://github.com/Bootstrap-Academy/Bootstrap-Academy).
 
 ## Development Setup
-1. Install [Python 3.11](https://python.org/), [Poetry](https://python-poetry.org/) and [poethepoet](https://pypi.org/project/poethepoet/).
+1. Install [Python 3.13](https://python.org/), [uv](https://docs.astral.sh/uv/) and [poethepoet](https://pypi.org/project/poethepoet/).
 2. Clone this repository and `cd` into it.
 3. Run `poe setup` to install the dependencies.
 4. Start a [PostgreSQL](https://www.postgresql.org/) database, for example using [Docker](https://www.docker.com/) or [Podman](https://podman.io/):
@@ -38,7 +38,7 @@ If you would like to submit a bug report or feature request, or are looking for 
 7. Run `poe migrate` to run the database migrations.
 8. Run `poe api` to start the microservice. You can find the automatically generated swagger documentation on http://localhost:8004/docs.
 
-## Poetry Scripts
+## Poe Tasks
 ```bash
 poe setup           # setup dependencies, .env file and pre-commit hook
 poe api             # start api locally
@@ -70,7 +70,7 @@ Because the auth service logs and swallows a failing call, a periodic sweep catc
 It has no poe task and is installed as the `sweep-deleted-users` entry point:
 
 ```bash
-poetry run sweep-deleted-users
+uv run sweep-deleted-users
 ```
 
 It walks the distinct user ids found in every user id column in batches, asks the auth service for each one and deletes the data of every user it answers `404` for.
@@ -135,8 +135,8 @@ Configure the Python interpreter:
 - Open PyCharm and go to `Settings` ➔ `Project` ➔ `Python Interpreter`
 - Open the menu `Python Interpreter` and click on `Show All...`
 - Click on the plus symbol
-- Click on `Poetry Environment`
-- Select `Existing environment` (setup the environment first by running `poe setup`)
+- Click on `Add Local Interpreter` ➔ `Virtualenv Environment`
+- Select `Existing`, choose `.venv/bin/python` (set up the environment first by running `poe setup`)
 - Confirm with `OK`
 
 Setup the run configuration:

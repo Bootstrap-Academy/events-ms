@@ -1,83 +1,96 @@
-[tool.poetry]
+[project]
 name = "events-ms"
 version = "2.1.2"
 description = ""
-authors = ["Defelo <defelo@the-morpheus.de>"]
+authors = [{ name = "Defelo", email = "defelo@the-morpheus.de" }]
 readme = "README.md"
-homepage = "https://github.com/Bootstrap-Academy/events-ms"
-repository = "https://github.com/Bootstrap-Academy/events-ms"
-packages = [{ include = "api" }]
-# poetry-core 2 puts include entries without format into the sdist only.
-include = [
-  { path = "pyproject.toml", format = ["sdist", "wheel"] },
-  { path = "templates/*", format = ["sdist", "wheel"] },
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "fastapi>=0.142.2,<0.143",
+  "uvicorn>=0.54.0,<0.55",
+  "aiohttp>=3.14.4,<4",
+  "SQLAlchemy>=1.4.54,<2",
+  "aiomysql>=0.3.2,<0.4",
+  "asyncpg>=0.30.0,<0.31",
+  "sentry-sdk>=2.71.0,<3",
+  "pydantic>=2.13.5,<3",
+  "pydantic-settings>=2.15.0,<3",
+  "httpx>=0.28.1,<0.29",
+  "starlette>=1.7.0,<2",
+  "alembic>=1.13.1,<2",
+  "PyJWT>=2.15.1,<3",
+  "icalendar>=5.0.12,<6",
+  "aiosmtplib>=5.1.3,<6",
+  "email-validator>=2.3.0,<3",
+  "Jinja2>=3.1.6,<4",
+  "redis>=5.0.4,<6",
+  # Patched minimums for runtime HTTP, TLS, DNS, and Alembic templates.
+  "anyio>=4.15.1,<5",
+  "certifi>=2026.10.18",
+  "dnspython>=2.9.2,<3",
+  "h11>=0.16.0,<0.17",
+  "idna>=3.20,<4",
+  "mako>=1.3.12,<2",
+  "urllib3>=2.8.0,<3",
+  # First releases with wheels for Python 3.13.
+  "greenlet>=3.1.0,<4",
 ]
 
-[tool.poetry.dependencies]
-python = "^3.11"
-fastapi = "^0.125.0"
-uvicorn = "^0.29.0"
-aiohttp = "^3.14.4"
-SQLAlchemy = "^1.4.42"
-aiomysql = "^0.3.2"
-asyncpg = "^0.29.0"
-sentry-sdk = "^2.71.0"
-pydantic = "^1.10.13"
-httpx = "^0.27.0"
-starlette = "^0.50.0"
-alembic = "^1.13.1"
-PyJWT = "^2.15.1"
-icalendar = "^5.0.12"
-aiosmtplib = "^5.1.3"
-email-validator = "^2.3.0"
-Jinja2 = "^3.1.6"
-redis = "^5.0.4"
-# Patched minimums for runtime HTTP, TLS, DNS, and Alembic templates.
-anyio = "^4.15.1"
-certifi = ">=2026.10.18"
-dnspython = "^2.9.2"
-h11 = "^0.16.0"
-idna = "^3.20"
-mako = "^1.3.12"
-urllib3 = "^2.8.0"
+[project.urls]
+Homepage = "https://github.com/Bootstrap-Academy/events-ms"
+Repository = "https://github.com/Bootstrap-Academy/events-ms"
 
-[tool.poetry.group.dev.dependencies]
-flake8 = "^7.0.0"
-isort = "^5.13.2"
-black = "^26.10.1"
-# WPS checks are disabled in .flake8; retain their useful standalone plugins.
-flake8-commas = "^4.0.0"
-flake8-quotes = "^3.3.2"
-flake8-comprehensions = "^3.14.0"
-flake8-docstrings = "^1.7.0"
-flake8-string-format = "^0.3.0"
-flake8-bugbear = "^24.4.26"
-flake8-debugger = "^4.1.2"
-flake8-isort = "^6.1.1"
-flake8-eradicate = "^1.5.0"
-flake8-bandit = "^4.1.1"
-flake8-broken-line = "^1.0.0"
-flake8-rst-docstrings = "^0.3.0"
-pep8-naming = "^0.13.3"
-darglint = "^1.8.1"
-mypy = "^1.10"
-SQLAlchemy = { extras = ["mypy"], version = "^1.4.42" }
-pytest = "^9.1.1"
-coverage = "^7.5"
-pytest-asyncio = "^1.4.0"
-pytest-mock = "^3.14.0"
-aiosqlite = "^0.20.0"
-rich = "^13.7.1"
-ruff = "^0.4.2"
-# Patched minimums for the linting and development dependency tree.
-GitPython = "^3.2.1"
-setuptools = "^84.1.0"
-pygments = "^2.20.0"
-
-[tool.poetry.scripts]
+[project.scripts]
 api = "api.main:main"
 sweep-deleted-users = "api.sweep:main"
 alembic = "alembic.config:main"
+
+[dependency-groups]
+dev = [
+  "poethepoet>=0.37.0",
+  "flake8>=7.0.0,<8",
+  "isort>=6.1.0,<7",
+  "black>=26.10.1,<27",
+  # WPS checks are disabled in .flake8; retain their useful standalone plugins.
+  "flake8-commas>=4.0.0,<5",
+  "flake8-quotes>=3.3.2,<4",
+  "flake8-comprehensions>=3.14.0,<4",
+  "flake8-docstrings>=1.7.0,<2",
+  "flake8-string-format>=0.3.0,<0.4",
+  "flake8-bugbear>=24.4.26,<25",
+  "flake8-debugger>=4.1.2,<5",
+  "flake8-isort>=6.1.1,<7",
+  "flake8-eradicate>=1.5.0,<2",
+  "flake8-bandit>=4.1.1,<5",
+  "flake8-broken-line>=1.0.0,<2",
+  "flake8-rst-docstrings>=0.3.0,<0.4",
+  "pep8-naming>=0.13.3,<0.14",
+  "darglint>=1.8.1,<2",
+  "mypy>=1.10,<1.11",
+  "SQLAlchemy[mypy]>=1.4.54,<2",
+  "pytest>=9.1.1,<10",
+  "coverage>=7.5,<8",
+  "pytest-asyncio>=1.4.0,<2",
+  "pytest-mock>=3.14.0,<4",
+  "aiosqlite>=0.20.0,<0.21",
+  "rich>=13.7.1,<14",
+  "ruff>=0.4.2,<0.5",
+  # Patched minimums for the linting and development dependency tree.
+  "GitPython>=3.2.1,<4",
+  "setuptools>=84.1.0,<85",
+  "pygments>=2.20.0,<3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["api"]
+
+# The service reads its e-mail templates from site-packages/templates.
+[tool.hatch.build.targets.wheel.force-include]
+"templates" = "templates"
 
 [tool.poe.tasks]
 api = { script = "api.main:main", envfile = ".env" }
@@ -129,19 +142,19 @@ default = true
 [tool.poe.tasks.setup]
 shell = """
 set -ex
-poetry install --sync
+uv sync
 if ! [[ -e .env ]]; then cp dev.env .env; fi
 """
 interpreter = "bash"
 
 [tool.black]
-target-version = ["py311"]
+target-version = ["py313"]
 line-length = 120
 skip-magic-trailing-comma = true
 
 [tool.isort]
 profile = "black"
-py_version = 311
+py_version = 313
 line_length = 120
 lines_after_imports = -1
 reverse_relative = true
@@ -168,6 +181,3 @@ concurrency = ["thread", "greenlet"]
 [tool.coverage.report]
 exclude_lines = ["if TYPE_CHECKING:", "if settings.debug:"]
 
-[build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"

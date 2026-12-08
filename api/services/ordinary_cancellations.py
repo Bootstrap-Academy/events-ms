@@ -31,7 +31,7 @@ logger = get_logger(__name__)
 
 
 def declaration_body(body: CancellationDeclaration) -> dict[str, Any]:
-    return body.dict() | {"target_id": str(body.target_id)}
+    return body.model_dump() | {"target_id": str(body.target_id)}
 
 
 def received_instant(receipt: OrdinaryEventCancellation) -> datetime:

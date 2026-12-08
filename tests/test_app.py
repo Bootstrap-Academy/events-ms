@@ -63,13 +63,13 @@ async def test__rollback_on_exception(mocker: MockerFixture) -> None:
 
 
 async def test__on_startup(mocker: MockerFixture, monkeypatch: MonkeyPatch) -> None:
-    fastapi_patch = mocker.patch("fastapi.FastAPI")
+    mocker.patch("fastapi.FastAPI")
     db_patch = mocker.patch("api.database.db")
 
-    module, on_startup = get_decorated_function(fastapi_patch, "on_event", "startup")
+    module = import_module(app)
     db_patch.create_tables = AsyncMock()
 
-    await on_startup()
+    await module.on_startup()
 
     db_patch.create_tables.assert_not_called()  # use alembic migrations instead
     tasks = [module.app.state.cleanup_task, module.app.state.confirmation_task, module.app.state.benefit_task]
@@ -81,13 +81,37 @@ async def test__on_startup(mocker: MockerFixture, monkeypatch: MonkeyPatch) -> N
 
 
 async def test__on_shutdown(mocker: MockerFixture) -> None:
-    fastapi_patch = mocker.patch("fastapi.FastAPI")
+    mocker.patch("fastapi.FastAPI")
+    db_patch = mocker.patch("api.database.db")
+    db_patch.dispose = AsyncMock()
 
-    module, on_shutdown = get_decorated_function(fastapi_patch, "on_event", "shutdown")
+    module = import_module(app)
     tasks = [asyncio.create_task(asyncio.sleep(30)) for _ in range(3)]
     module.app.state.cleanup_task, module.app.state.confirmation_task, module.app.state.benefit_task = tasks
-    await on_shutdown()
+    await module.on_shutdown()
     assert all(task.cancelled() for task in tasks)
+    db_patch.dispose.assert_awaited_once_with()
+
+
+async def test__lifespan_stops_background_tasks_and_disposes_database_on_error(mocker: MockerFixture) -> None:
+    started = asyncio.Event()
+
+    async def loop() -> None:
+        started.set()
+        await asyncio.Event().wait()
+
+    dispose = mocker.patch("api.database.db.dispose", AsyncMock())
+    module = import_module(app)
+    for name in ("cleanup_loop", "confirmation_loop", "benefit_loop"):
+        mocker.patch.object(module, name, side_effect=loop)
+    with pytest.raises(RuntimeError, match="Synthetic lifespan error"):
+        async with module.app.router.lifespan_context(module.app):
+            await asyncio.wait_for(started.wait(), timeout=1)
+            tasks = [module.app.state.cleanup_task, module.app.state.confirmation_task, module.app.state.benefit_task]
+            assert not any(task.done() for task in tasks)
+            raise RuntimeError("Synthetic lifespan error")
+    assert all(task.cancelled() for task in tasks)
+    dispose.assert_awaited_once_with()
 
 
 async def test__status(client: AsyncClient) -> None:

@@ -1,20 +1,21 @@
-from datetime import datetime, time
-from typing import Any
+from datetime import time
 
-from pydantic import BaseModel, Field
+from pydantic import Field
+
+from api.schemas import BaseModel, JsonObject, Timestamp
 
 
 class Webinar(BaseModel):
     xp_delivery_protocol: int | None = None
     id: str = Field(description="ID of the webinar")
     skill_id: str = Field(description="ID of the skill the webinar belongs to")
-    creation_date: datetime = Field(description="Point in time at which the webinar was created")
+    creation_date: Timestamp = Field(description="Point in time at which the webinar was created")
     name: str = Field(description="Title of the webinar")
     description: str = Field(description="Description of the webinar")
     link: str = Field(description="Meeting link of the webinar")
     admin_link: str = Field(description="Meeting link of the webinar for the instructor")
-    start: datetime = Field(description="Start of the webinar")
-    end: datetime = Field(description="End of the webinar")
+    start: Timestamp = Field(description="Start of the webinar")
+    end: Timestamp = Field(description="End of the webinar")
     max_participants: int = Field(description="Maximum number of participants")
     price: int = Field(description="Price of the webinar in Morphcoins")
     participants: int = Field(description="Number of users who have booked the webinar")
@@ -24,21 +25,21 @@ class WebinarParticipation(BaseModel):
     webinar_id: str = Field(description="ID of the webinar")
     skill_id: str = Field(description="ID of the skill the webinar belongs to")
     name: str = Field(description="Title of the webinar")
-    start: datetime = Field(description="Start of the webinar")
-    paid_coins: int | None = Field(description="Proven charge; null means payment amount is unresolved")
+    start: Timestamp = Field(description="Start of the webinar")
+    paid_coins: int | None = Field(default=None, description="Proven charge; null means payment amount is unresolved")
     payment_id: str | None = None
 
 
 class Slot(BaseModel):
     id: str = Field(description="ID of the slot")
-    start: datetime = Field(description="Start of the slot")
-    end: datetime = Field(description="End of the slot")
+    start: Timestamp = Field(description="Start of the slot")
+    end: Timestamp = Field(description="End of the slot")
     booked: bool = Field(description="Whether the slot has been booked")
-    event_type: str | None = Field(description="Type of the booked event")
-    skill_id: str | None = Field(description="ID of the skill the booked event belongs to")
-    student_coins: int | None = Field(description="Price paid by the student in Morphcoins")
-    instructor_coins: int | None = Field(description="Amount the instructor receives in Morphcoins")
-    link: str | None = Field(description="Meeting link of the booked event")
+    event_type: str | None = Field(default=None, description="Type of the booked event")
+    skill_id: str | None = Field(default=None, description="ID of the skill the booked event belongs to")
+    student_coins: int | None = Field(default=None, description="Price paid by the student in Morphcoins")
+    instructor_coins: int | None = Field(default=None, description="Amount the instructor receives in Morphcoins")
+    link: str | None = Field(default=None, description="Meeting link of the booked event")
 
 
 class WeeklySlot(BaseModel):
@@ -60,9 +61,11 @@ class Exam(BaseModel):
 class LecturerRating(BaseModel):
     id: str = Field(description="ID of the rating")
     skill_id: str = Field(description="ID of the skill the webinar belonged to")
-    webinar_timestamp: datetime = Field(description="Start of the webinar the rating refers to")
-    webinar_name: str | None = Field(description="Title of the webinar, removed once the rating has been submitted")
-    rating: int | None = Field(description="Rating that has been submitted, if any")
+    webinar_timestamp: Timestamp = Field(description="Start of the webinar the rating refers to")
+    webinar_name: str | None = Field(
+        default=None, description="Title of the webinar, removed once the rating has been submitted"
+    )
+    rating: int | None = Field(default=None, description="Rating that has been submitted, if any")
 
 
 class CoinOperation(BaseModel):
@@ -71,9 +74,9 @@ class CoinOperation(BaseModel):
     event_id: str
     coins: int
     description: str
-    completed_at: datetime | None
+    completed_at: Timestamp | None = None
     attempts: int
-    last_error: str | None
+    last_error: str | None = None
 
 
 class BookingPayment(BaseModel):
@@ -82,31 +85,31 @@ class BookingPayment(BaseModel):
     event_id: str
     kind: str
     state: str
-    quoted_coins: int | None
-    paid_coins: int | None
-    created_at: datetime
+    quoted_coins: int | None = None
+    paid_coins: int | None = None
+    created_at: Timestamp
     attempts: int
-    last_error: str | None
+    last_error: str | None = None
     student_deletion_claim: bool = False
 
 
 class SettlementClaim(BaseModel):
     id: str
     event_id: str
-    created_at: datetime
-    coins: int | None
-    resolved_at: datetime | None
+    created_at: Timestamp
+    coins: int | None = None
+    resolved_at: Timestamp | None = None
     entitlement: str = "legacy_review"
-    basis: dict[str, Any] = Field(default_factory=dict)
+    basis: JsonObject = Field(default_factory=dict)
 
-    cancellation_evidence: list[dict[str, Any]] = Field(default_factory=list)
+    cancellation_evidence: list[JsonObject] = Field(default_factory=list)
 
 
 class UserDataExport(BaseModel):
-    ordinary_event_cancellations: dict[str, Any] = Field(default_factory=lambda: {"targets": [], "declarations": []})
-    event_cancellations: list[dict[str, Any]] = Field(default_factory=list)
-    event_benefits: dict[str, Any] = Field(default_factory=lambda: {"earnings": [], "observations": []})
-    retained_event_rights: dict[str, Any] = Field(
+    ordinary_event_cancellations: JsonObject = Field(default_factory=lambda: {"targets": [], "declarations": []})
+    event_cancellations: list[JsonObject] = Field(default_factory=list)
+    event_benefits: JsonObject = Field(default_factory=lambda: {"earnings": [], "observations": []})
+    retained_event_rights: JsonObject = Field(
         default_factory=lambda: {
             "rights": [],
             "erasures": [],
@@ -115,9 +118,9 @@ class UserDataExport(BaseModel):
             "subject_guard": None,
         }
     )
-    commercial_handoffs: list[dict[str, Any]] = Field(default_factory=list)
-    commercial_erasure_receipt: dict[str, Any] | None = None
-    purchase_contracts: list[dict[str, Any]] = Field(default_factory=list)
+    commercial_handoffs: list[JsonObject] = Field(default_factory=list)
+    commercial_erasure_receipt: JsonObject | None = None
+    purchase_contracts: list[JsonObject] = Field(default_factory=list)
     """Everything this service stores about a single user.
 
     User ids of other people (participants of a webinar, the instructor of a booked slot, the participant a rating

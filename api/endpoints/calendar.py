@@ -29,7 +29,7 @@ from api.utils.utc import utcfromtimestamp, utcnow
 class CancellationReceiptRoute(APIRoute):
     def get_route_handler(self) -> Callable[[Request], Coroutine[Any, Any, Response]]:
         handler = super().get_route_handler()
-        if self.path != "/calendar/cancellations/{command_id}" or "POST" not in self.methods:
+        if self.path != "/calendar/cancellations/{command_id}" or "POST" not in (self.methods or set()):
             return handler
 
         async def record_body_receipt(request: Request) -> Response:
@@ -344,7 +344,7 @@ async def download_ics(
     skill_id: str | None = Query(None, description="Return only events with this skill id"),
     booked: bool | None = Query(None, description="Return only events that the user has booked"),
     bookable: bool | None = Query(None, description="Return only events that the user can book"),
-    token: str = Path(regex=r"^[A-Za-z0-9_-]{16,128}$"),
+    token: str = Path(pattern=r"^[A-Za-z0-9_-]{16,128}$"),
 ) -> Any:
     """Return the calendar of the user the token belongs to as an ics file."""
 

@@ -62,7 +62,7 @@ async def _fetch_userinfo(user_id: str) -> dict[str, Any] | None:
             return None
 
         # Internal contract/support details; private nicknames and emails stay out.
-        return UserDetails(**response.json()).dict()
+        return UserDetails(**response.json()).model_dump()
 
 
 async def get_userinfo(user_id: str) -> UserInfo | None:
@@ -97,7 +97,7 @@ async def ordinary_authority(access_token: str, expected_user_id: str) -> User |
         if response.status_code != 200:
             raise HTTPException(503, "Account authority temporarily unavailable")
         payload = response.json()
-        user = User.parse_obj({key: payload[key] for key in ("id", "email_verified", "admin")})
+        user = User.model_validate({key: payload[key] for key in ("id", "email_verified", "admin")})
         if user.id != expected_user_id:
             raise HTTPException(503, "Invalid authority response")
         return user

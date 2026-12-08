@@ -103,7 +103,7 @@ async def test__export_user_data(data: None) -> None:
 async def test__export_user_data__contains_no_other_user_ids(data: None) -> None:
     export = await export_user_data(USER)
 
-    assert OTHER not in export.json()
+    assert OTHER not in export.model_dump_json()
 
 
 async def test__export_user_data__unknown_user(data: None) -> None:

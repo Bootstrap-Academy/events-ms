@@ -1,7 +1,8 @@
 from typing import Any, cast
 
-from pydantic import BaseModel, Extra
+from pydantic import ConfigDict
 
+from api.schemas import BaseModel
 from api.services.internal import InternalService
 from api.utils.cache import redis_cached
 
@@ -10,15 +11,14 @@ class Skill(BaseModel):
     id: str
     name: str
 
-    class Config:
-        extra = Extra.ignore
+    model_config = ConfigDict(extra="ignore")
 
 
 @redis_cached("skills")
 async def get_skills() -> list[Skill]:
     async with InternalService.SKILLS.client as client:
         response = await client.get("/skills")
-        return [Skill.parse_obj(skill) for skill in response.json()]
+        return [Skill.model_validate(skill) for skill in response.json()]
 
 
 async def get_skill(skill: str) -> Skill | None:

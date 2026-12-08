@@ -6,12 +6,13 @@ from typing import Any, cast
 from uuid import UUID
 
 from fastapi import HTTPException
-from pydantic import BaseModel, StrictBool
+from pydantic import StrictBool
 
 from api.database import db, db_wrapper, filter_by
 from api.logger import get_logger
 from api.models.booking_contract import BookingContract
 from api.models.booking_payment import BookingPayment
+from api.schemas import BaseModel
 from api.services import booking_availability
 from api.services.auth import get_userdetails
 from api.services.internal import InternalService
@@ -27,7 +28,7 @@ class Acceptance(BaseModel):
     early_performance_requested: StrictBool
 
     def payload(self) -> dict[str, Any]:
-        return cast(dict[str, Any], json.loads(self.json()))
+        return cast(dict[str, Any], json.loads(self.model_dump_json()))
 
 
 async def product(kind: str, event: Any, skill_id: str | None = None) -> dict[str, Any]:
